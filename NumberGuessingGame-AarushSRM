@@ -1,0 +1,90 @@
+print("""
+Number Guessing Game
+
+How to Play:
+-------------
+- The computer randomly chooses a number between 1 and 100.
+- Try to guess the number!
+- The game will tell you if your guess is too high or too low.
+- It counts your attempts and shows them when you win.
+- There is a main menu allowing you to play again, reset high score, or exit.
+
+Enjoy!
+""")
+
+import random
+
+def print_instructions():
+    print("\n=== Number Guessing Game ===")
+    print("I am thinking of a number between 1 and 100.")
+    print("Try to guess it! After each guess, I'll tell you if you're too high or too low.")
+    print("Type 'exit' anytime to return to the menu.\n")
+
+def get_user_guess():
+    while True:
+        guess = input("Enter your guess (1-100): ").strip()
+        if guess.lower() == 'exit':
+            return None
+        if guess.isdigit():
+            num = int(guess)
+            if 1 <= num <= 100:
+                return num
+            else:
+                print("Please enter a number between 1 and 100.")
+        else:
+            print("Invalid input. Please enter a valid number.")
+
+def play_game(high_score):
+    print_instructions()
+    number = random.randint(1, 100)
+    attempts = 0
+    while True:
+        guess = get_user_guess()
+        if guess is None:
+            print("Exiting the game. Returning to menu.\n")
+            return None
+        attempts += 1
+        if guess < number:
+            print("Too low, try again!")
+        elif guess > number:
+            print("Too high, try again!")
+        else:
+            print(f"Congratulations! You guessed it in {attempts} attempt(s)!")
+            if high_score is None or attempts < high_score:
+                print("New high score!")
+                return attempts
+            else:
+                return high_score
+
+def show_menu():
+    print("====== Main Menu ======")
+    print("1. Play Game")
+    print("2. Show High Score")
+    print("3. Reset High Score")
+    print("4. Exit")
+
+def main():
+    high_score = None
+    while True:
+        show_menu()
+        choice = input("Select an option (1-4): ").strip()
+        if choice == '1':
+            result = play_game(high_score)
+            if result is not None:
+                high_score = result
+        elif choice == '2':
+            if high_score is None:
+                print("No games played yet. No high score to show.")
+            else:
+                print(f"The current high score is: {high_score} attempt(s).")
+        elif choice == '3':
+            high_score = None
+            print("High score has been reset.")
+        elif choice == '4':
+            print("Thank you for playing! Goodbye!")
+            break
+        else:
+            print("Invalid option. Please enter a number between 1 and 4.")
+
+if __name__ == "__main__":
+    main()
